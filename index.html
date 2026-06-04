@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eng Mimi 発音練習</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Meiryo', 'Yu Gothic UI', sans-serif;
+      background: #f0f2f5;
+      color: #333;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      background: #283593;
+      color: white;
+      padding: 0 20px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    header h1 { font-size: 17px; font-weight: 600; letter-spacing: 0.5px; }
+    .voice-toggle {
+      margin-left: auto;
+      display: flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 3px;
+    }
+    .voice-btn {
+      padding: 4px 14px;
+      border: none;
+      border-radius: 17px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      background: transparent;
+      color: rgba(255,255,255,0.65);
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .voice-btn.active { background: white; color: #283593; }
+    .main { display: flex; flex: 1; overflow: hidden; }
+    .sidebar {
+      width: 152px;
+      background: white;
+      border-right: 1px solid #ddd;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .sidebar-item {
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #555;
+      border-left: 3px solid transparent;
+      transition: all 0.12s;
+    }
+    .sidebar-item:hover { background: #f5f5f5; color: #333; }
+    .sidebar-item.active {
+      background: #e8eaf6;
+      color: #283593;
+      font-weight: 700;
+      border-left-color: #3f51b5;
+    }
+    .content { flex: 1; overflow-y: auto; padding: 18px 22px; }
+    .lesson-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #283593;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #c5cae9;
+    }
+    .practice-card {
+      background: white;
+      border-radius: 7px;
+      padding: 11px 14px;
+      margin-bottom: 9px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #e8e8e8;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .practice-card.playing { border-color: #3f51b5; background: #f5f7ff; }
+    .practice-info { flex: 1; min-width: 0; }
+    .practice-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: #3f51b5;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .practice-content { font-size: 18px; color: #666; line-height: 1.65; word-break: break-word; }
+    .practice-buttons { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+    .track-btn-wrapper { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .play-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #3f51b5;
+      color: white;
+      cursor: pointer;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+    .play-btn:hover { background: #303f9f; transform: scale(1.08); }
+    .play-btn.active { background: #e53935; }
+    .play-btn.active:hover { background: #c62828; }
+    .track-label { font-size: 10px; color: #aaa; font-weight: 600; }
+    .player-bar {
+      background: #1a1a2e;
+      color: white;
+      padding: 0 18px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .player-bar.hidden { display: none; }
+    .player-info { min-width: 160px; max-width: 220px; }
+    .player-track-name {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-voice-label { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.9);
+      cursor: pointer;
+      font-size: 20px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.1); }
+    .progress-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .time-lbl { font-size: 11px; color: rgba(255,255,255,0.55); white-space: nowrap; width: 34px; }
+    .time-lbl.r { text-align: right; }
+    .progress-track {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #5c6bc0;
+      border-radius: 2px;
+      position: relative;
+      pointer-events: none;
+    }
+    .progress-thumb {
+      position: absolute;
+      right: -5px;
+      top: -4px;
+      width: 12px;
+      height: 12px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.15s;
+      pointer-events: none;
+    }
+    .progress-track:hover .progress-thumb { opacity: 1; }
+    .repeat-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.4);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      transition: color 0.15s;
+      flex-shrink: 0;
+    }
+    .repeat-btn.active { color: #9fa8da; }
+    .vol-area { display: flex; align-items: center; gap: 5px; color: rgba(255,255,255,0.5); font-size: 14px; flex-shrink: 0; }
+    input[type=range].vol-slider { width: 72px; accent-color: #5c6bc0; cursor: pointer; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Eng Mimi 発音練習</h1>
+  <div class="voice-toggle">
+    <button class="voice-btn active" id="vbtn-F" onclick="setVoice('F')">Female</button>
+    <button class="voice-btn" id="vbtn-M" onclick="setVoice('M')">Male</button>
+  </div>
+</header>
+<div class="main">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="content" id="content"></main>
+</div>
+<div class="player-bar hidden" id="playerBar">
+  <div class="player-info">
+    <div class="player-track-name" id="pTrackName">-</div>
+    <div class="player-voice-label" id="pVoiceLabel">-</div>
+  </div>
+  <button class="ctrl-btn" id="playPauseBtn" onclick="togglePlay()" title="再生/一時停止">&#9654;</button>
+  <div class="progress-area">
+    <span class="time-lbl" id="timeElapsed">0:00</span>
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill" style="width:0%">
+        <div class="progress-thumb"></div>
+      </div>
+    </div>
+    <span class="time-lbl r" id="timeDuration">0:00</span>
+  </div>
+  <button class="repeat-btn" id="repeatBtn" onclick="toggleRepeat()" title="リピート">&#8635;</button>
+  <div class="vol-area">
+    &#128266;
+    <input type="range" class="vol-slider" min="0" max="1" step="0.05" value="1" oninput="setVolume(this.value)">
+  </div>
+</div>
+<audio id="audioPlayer"></audio>
+
+<script>
+const LESSONS = [
+  { title:'Lesson 01', practices:[
+    { num:'Practice 1',  tracks:['001'], content:'[ss] (1秒)、[sssss] (4〜5秒)、[s] (短く大きな音で)、[ss] [i:]\nsea [si:]、so [sóu]、say [sséi]、see [ssí:]、sue [sú:] (長い[s])\nso [sóu]、say [sé]、see [sí:]、sue [sú:]\nthis [ðís]、kiss [kís]、cease [sí:s] (語尾の[s])' },
+    { num:'Practice 2',  tracks:['002'], content:'[zz], zoo [zu:], zoo [zu:], zoos [zu:z], zone [zoun], zones [zounz], his [hiz]' },
+  ]},
+  { title:'Lesson 02', practices:[
+    { num:'Practice 3',  tracks:['003'], content:'[ʃʃ] (1秒)、[ʃʃʃʃʃ] (4〜5秒)、[ʃ] (短く大きな音で)\nshow [ʃʃóu]、shay [ʃféi]、she [ʃʃí:]、shoe [ʃʃú:] (長い[ʃ])\nshow [ʃóu]、shay [ʃéi]、she [ʃí:]、shoe [ʃú:]\npush [púʃ]、dish [díʃ]、cash [kæʃ]、fish [fíʃ] (語尾の[ʃ])\nAsia [éizə]、vision [víʒən]、decision [disíʒən]、measure [méʒər]' },
+    { num:'Practice 4',  tracks:['004'], content:'[s], [ʃ], [ss], [ʃʃ] (伸ばす)\nsee [si:], she [ʃi:], she [ʃi:], see [si:] (長い [s] [ʃ])\nsee [si:], she [ʃi:], she [ʃi:], see [si:]\nseashell [si:ʃel], seashore [si:ʃɔ:]' },
+    { num:'Practice 5',  tracks:['005a','005b'], content:'She sells seashells by the seashore. (非常にゆっくり)\nShe sells seashells by the seashore. (普通)\nThe shells that she sells are seashells I\'m sure. (非常にゆっくり)\nThe shells that she sells are seashells I\'m sure. (普通)' },
+    { num:'Practice 6',  tracks:['006a','006b'], content:'She sells seashells by the seashore.\nThe shells that she sells are seashells I\'m sure. (普通)\nShe sells seashells by the seashore.\nThe shells that she sells are seashells I\'m sure. (早く)' },
+  ]},
+  { title:'Lesson 03', practices:[
+    { num:'Practice 7',  tracks:['007'], content:'[p], [p], pay [pei], pen [pen], push [puʃ], cup [kʌp], pipe [paip]\n[b], [b], bee [bi:], beep [bi:p], pub [pʌb], Bob [bɔb]' },
+    { num:'Practice 8',  tracks:['008'], content:'[mm], [mm], may [mei], may [mei], me [mi:], same [seim], come [kʌm], member [membər], mumble [mʌmbl]' },
+  ]},
+  { title:'Lesson 04', practices:[
+    { num:'Practice 9',  tracks:['009'], content:'[t], [t], tea [ti:], toe [tou], two [tu:], ten [ten], set [set], hot [hɔt], tent [tent], sheet [ʃi:t], seat [si:t]\n[d], [d], day [dei], do [du:], did [did], dead [ded], debt [det], Ted [ted]' },
+    { num:'Practice 10', tracks:['010'], content:'[n], [n], now [nau], no [nou], knee [ni:], nine [nain], nonsense [nɑnsens]' },
+    { num:'Practice 11', tracks:['011'], content:"net [net], neat [ni:t], need [ni:d], tent [tent], tend [tend], nineteen [nainti:n], dentist [dentəst], didn't [didnt]" },
+    { num:'Practice 12', tracks:['012'], content:'name [neim], main [mein], mend [mend], mental [mentl], nominate [nɑməneit]' },
+  ]},
+  { title:'Lesson 05', practices:[
+    { num:'Practice 13', tracks:['013'], content:'[k], [k], key [ki:], kick [kik], could [kud], back [bæk], dock [dɑk], pick [pik]\n[g], [g], go [gou], get [get], good [gud], bag [bæg], dog [dɔg]' },
+    { num:'Practice 14', tracks:['014'], content:'sing [siŋ], singer [siŋər], single [siŋgl], hungry [hʌŋgri]' },
+  ]},
+  { title:'Lesson 06', practices:[
+    { num:'Practice 15', tracks:['015'], content:'[f], [f], fee [fi:], fan [fæn], fifty [fifti], half [hæf], puff [pʌf]' },
+    { num:'Practice 16', tracks:['016'], content:'[v], [v], vow [vau], view [vju:], vote [vout], five [faiv], save [seiv], eve [i:v]' },
+  ]},
+  { title:'Lesson 07', practices:[
+    { num:'Practice 17', tracks:['017'], content:'[θ], [θ], thigh [θai], thin [θin], thumb [θʌm], both [bouθ], sixth [sikθ]\n[ð], [ð], this [ðis], that [ðæt], though [ðou], thy [ðai]' },
+    { num:'Practice 18', tracks:['018'], content:'sin [sin], shin [ʃin], thin [θin], fin [fin]\nsank [sæŋk], shank [ʃæŋk], thank [θæŋk], Fank [fæŋk]' },
+  ]},
+  { title:'Lesson 08', practices:[
+    { num:'Practice 19', tracks:['019'], content:'[tʃ], [tʃ], chew [tʃu:], choke [tʃouk], cheese [tʃi:z], teach [ti:tʃ], beach [bi:tʃ]\n[dʒ], [dʒ], Jew [dʒu:], joke [dʒouk], dodge [dɑdʒ], bridge [bridʒ]' },
+  ]},
+  { title:'Lesson 09', practices:[
+    { num:'Practice 20', tracks:['020'], content:'[h], [h], high [hai], how [hau], he [hi:], hit [hit], home [houm]' },
+  ]},
+  { title:'Lesson 10', practices:[
+    { num:'Practice 21', tracks:['021'], content:'[l], [l], low [lou], look [luk], like [laik], help [help], sell [sel], old [ould], cold [kould]' },
+  ]},
+  { title:'Lesson 11', practices:[
+    { num:'Practice 22', tracks:['022'], content:'[w], [w], way [wei], week [wi:k], one [wʌn], swim [swim], wood [wud], woman [wumən]' },
+  ]},
+  { title:'Lesson 12', practices:[
+    { num:'Practice 23', tracks:['023'], content:'[j], [j], yes [jes], yen [jen], few [fju:], year [jiər], ear [iər]' },
+    { num:'Practice 24', tracks:['024'], content:'skate [skeit], ski [ski:], skip [skip], ask [æsk], desk [desk], mask [mæsk], sect [sekt]' },
+    { num:'Practice 25', tracks:['025'], content:'text [tekst], next [nekst], asked [æskt], desks [desks], masks [masks], sixth [sikθ], next street [nekst stri:t]' },
+  ]},
+  { title:'Lesson 13', practices:[
+    { num:'Practice 26', tracks:['026'], content:'[a], [a], box [bɑks], body [bɑdi], cop [kɑp], God [gɑd], hot [hɑt]' },
+  ]},
+  { title:'Lesson 14', practices:[
+    { num:'Practice 27', tracks:['027'], content:'[æ], [æ], cat [kæt], bat [bæt], fat [fæt], hat [hæt], mat [mæt], camp [kæmp], stamp [stæmp]' },
+    { num:'Practice 28', tracks:['028'], content:'bat [bæt] - bate [beit], fat [fæt] - fate [feit]\nhat [hæt] - hate [heit], mat [mæt] - mate [meit]' },
+  ]},
+  { title:'Lesson 15', practices:[
+    { num:'Practice 29', tracks:['029'], content:'[ʌ], [ʌ], cut [kʌt], cup [kʌp], bud [bʌd], hut [hʌt], mutt [mʌt], luck [lʌk]' },
+    { num:'Practice 30', tracks:['030'], content:'cut [kʌt] - cute [kju:t], tub [tʌb] - tube [tju:b], mutt [mʌt] - mute [mju:t]' },
+    { num:'Practice 31', tracks:['031'], content:'hot [hɑt], hat [hæt], hut [hʌt], top [tɑp], tap [tæp], tup [tʌp]\ncot [kɑt], cat [kæt], cut [kʌt], but [bʌt], bot [bɑt], bat [bæt]' },
+  ]},
+  { title:'Lesson 16', practices:[
+    { num:'Practice 32', tracks:['032'], content:'nut [nʌt], Nat [næt], not [nɑt], Mack [mæk], muck [mʌk], mock [mɑk]\nlock [lɑk], lack [læk], luck [lʌk], stamp [stæmp], stump [stʌmp], stomp [stɑmp]' },
+    { num:'Practice 33', tracks:['033'], content:'[ɔ:], [ɔ:], paw [pɔ:], law [lɔ:], ball [bɔ:l], call [kɔ:l], walk [wɔ:k], bought [bɔ:t], caught [kɔ:t]' },
+  ]},
+  { title:'Lesson 17', practices:[
+    { num:'Practice 34', tracks:['034'], content:'[i:], beat [bi:t], seat [si:t], meet [mi:t], neat [ni:t], pick [pik], lest [lest]\n[i], bit [bit], sit [sit], mitt [mit], knit [nit], peck [pek], list [list]\n[e], bet [bet], set [set], met [met], net [net], peak [pi:k], least [li:st]' },
+  ]},
+  { title:'Lesson 18', practices:[
+    { num:'Practice 35', tracks:['035'], content:'[u:], fool [fu:l], pool [pu:l], Luke [lu:k], goose [gu:s]\n[u], full [ful], pull [pul], look [luk], goods [gudz]' },
+  ]},
+  { title:'Lesson 19', practices:[
+    { num:'Practice 36', tracks:['036'], content:'[ai], buy [bai], bite [bait], tie [tai], fail [feil], coin [kɔin]\n[ei], bay [bei], bait [beit], tail [teil], foil [fɔil], mine [main]\n[ɔi], boy [bɔi], boil [bɔil], toy [tɔi], file [fail], main [mein]' },
+  ]},
+  { title:'Lesson 20', practices:[
+    { num:'Practice 37', tracks:['037'], content:'[au], out [aut], town [taun], vow [vau], hose [houz], mold [mould]\n[ou], owe [ou], toe [tou], vote [vout], house [haus], mount [maunt]' },
+    { num:'Practice 38', tracks:['038'], content:'boat [bout], bowl [boul], coat [kout], coal [koul], low [lou], lawn [lɔ:n], hall [hɔ:l], stole [stoul]\nbought [bɔ:t], ball [bɔ:l], caught [kɔ:t], call [kɔ:l], law [lɔ:], loan [loun], hole [houl], stall [stɔ:l]' },
+  ]},
+  { title:'Lesson 21', practices:[
+    { num:'Practice 39', tracks:['039'], content:'[ə:], [ə:], her [hə:], fir [fə:], bird [bə:d], early [ə:li], first [fə:st], certain [sə:tn]' },
+  ]},
+  { title:'Lesson 22', practices:[
+    { num:'Practice 40', tracks:['040'], content:'[ə], [ə], air [eə], here [hiə], poor [puə], tour [tuə], your [juə], pure [pjuə]\nfire [faiə], tire [taiə], hour [auə], actor [æktə], solar [soulə], doctor [dáktə]' },
+  ]},
+  { title:'Lesson 23', practices:[
+    { num:'Practice 41', tracks:['041'], content:'[a:], [a:], car [ka:], cart [ka:t], star [sta:], far [fa:], heart [ha:t]' },
+  ]},
+  { title:'Lesson 24', practices:[
+    { num:'Practice 42', tracks:['042'], content:'[ɔ:], [ɔ:], or [ɔ:], for [fɔ:], door [dɔ:], core [kɔ:], cord [kɔ:d], fork [fɔ:k]' },
+  ]},
+  { title:'Lesson 25', practices:[
+    { num:'Practice 43', tracks:['043'], content:'[ə], [ə], about [əbaut], and [ənd], ago [əgou]' },
+    { num:'Practice 44', tracks:['044'], content:'family [fæməli], company [kʌmpəni], really [ri:əli], important [impɔ:tənt], permanent [pə:mənənt]' },
+    { num:'Practice 45', tracks:['045a','045b','045c'], content:'cat [kæt], cot [kɑt], cut [kʌt], curt [kə:t], cart [ka:t], cord [kɔ:d], cone [koun], call [kɔ:l]\nbad [bæd], bod [bɑd], bud [bʌd], bird [bə:d], bard [ba:d], bored [bɔ:d], bode [boud], bawl [bɔ:l]\nhat [hæt], hot [hɑt], hut [hʌt], heard [hə:d], heart [ha:t], horde [hɔ:d], hope [houp], hawk [hɔ:k]' },
+  ]},
+  { title:'Lesson 26', practices:[
+    { num:'Practice 46', tracks:['046'], content:'[r], [r], red [red], read [ri:d], rude [ru:d], road [roud], dream [dri:m], tree [tri:], street [stri:t]' },
+  ]},
+  { title:'付録', practices:[
+    { num:'Practice 47', tracks:['047'], content:'rock [rɑk] - lock [lɑk], ramp [ræmp] - lamp [læmp], rung [rʌŋ] - lung [lʌŋ]\nread [ri:d] - lead [li:d], rip [rip] - lip [lip], red [red] - led [led], root [ru:t] - loot [lu:t]\nright [rait] - light [lait], lane [lein] - rain [rein], loyal [lɔiəl] - royal [rɔiəl]\nroad [roud] - load [loud], wrong [rɔ:ŋ] - long [lɔ:ŋ]' },
+    { num:'Practice 48', tracks:['048'], content:'Take it easy (1: [téik it í:zi], 2: [téikiti:zi], 3: [téikiti:zi]), Check it out (1: [tʃék it áut], 2: [tʃékitáut], 3: [tʃékitáut])' },
+    { num:'Practice 49', tracks:['049'], content:'You did it again (1: [jú díd it əgén], 2: [jú díditəgén])\nTalk about you (1: [tó:k əbáut ju:], 2: [tó:kəbáutjú:])\n[s] mess around、[z] as a result、[p] keep it、[m] come on、[t] get out、[d] find out\n[n] turn around、[k] look at me、[ŋ] long ago、[l][d] all around you、[f][n] half an hour、[v] have a nice day、[ð] with a pen' },
+    { num:'Practice 50', tracks:['050'], content:'take care [téi-kéə], at times [ə-táimz], get to [gé-tu], next to me [néks-tu mi:]\nget down [gé-dáun], write down [rái-dáun], as soon as [ə(z)sú:nəz], at school [ə(t)skú:l]\nhave fun [hæ(v)fʌn], send them [sén(d)ðem], cupboard [kʌbəd]' },
+    { num:'Practice 51', tracks:['051'], content:'all right [ɔ:lrái(t)], wake up [wéikə(p)], get up [gé(t)ʌ(p)], get out [gé(t)áu(t)], come back [kʌm bæ(k)], look at me [lúkə(t) mi:]' },
+    { num:'Practice 52', tracks:['052'], content:"can [kæn] (強形)、can [k(ə)n] (弱形)、I can't teach you [ái kæn(t) tí:tʃju:]、I can teach you [ái k(ə)n tí:tʃju:]" },
+    { num:'Practice 53', tracks:['053'], content:'Get up [gét ʌp] → [gé (t)ʌp]、Get out [gét áut] → [gé (t)áut]\nShut up [ʃát ʌp] → [ʃá (t)ʌp]、little [litl] → [li(t)l]' },
+    { num:'Practice 54', tracks:['054'], content:'char·ac·ter·is·ti·cal·ly [kærəktərístikəli]\nen·thu·si·as·ti·cal·ly [enθ(j)ù:ziæstikli]\ncon·fi·den·ti·al·i·ty [kànfədenʃiæləti]\nin·di·vid·u·al·i·ty [indəvidzuæləti]\nex·per·i·men·ta·tion [ikspèrəmentéiʃən]\npsy·cho·an·al·y·sis [sàikouənæləsis]' },
+    { num:'Practice 55', tracks:['055a','055b','055c','055d'], content:"Amazing grace! How sweet the sound, That saved a wretch like me!\nI once was lost, but now am found; Was blind, but now I see.\n'Twas grace that taught my heart to fear, And grace my fears relieved;\nHow precious did that grace appear The hour I first believed.\nThrough many dangers, toils and snares, I have already come;\n'Tis grace has brought me safe thus far, And grace will lead me home." },
+    { num:'Practice 56', tracks:['056a','056b','056c','056d'], content:'(Practice 55 と同一の歌詞：Amazing grace! How sweet the sound...)' },
+    { num:'Practice 57', tracks:['057a','057b'], content:'(Practice 55 と同一の歌詞：Amazing grace! How sweet the sound...)' },
+  ]},
+];
+
+// ── State ──
+let voice = 'F';
+let curTrack = null;
+let isRepeat = false;
+const audio = document.getElementById('audioPlayer');
+
+// ── Track→Practice lookup ──
+const trackToPractice = {};
+LESSONS.forEach(lesson => {
+  lesson.practices.forEach(p => {
+    p.tracks.forEach(t => { trackToPractice[t] = p.tracks[0]; });
+  });
+});
+
+// ── Audio events ──
+audio.addEventListener('ended', () => {
+  if (isRepeat && curTrack) { audio.play(); return; }
+  setTrackBtn(curTrack, false);
+  document.getElementById('playPauseBtn').innerHTML = '&#9654;';
+});
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration) return;
+  const pct = audio.currentTime / audio.duration * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('timeElapsed').textContent = fmt(audio.currentTime);
+});
+audio.addEventListener('loadedmetadata', () => {
+  document.getElementById('timeDuration').textContent = fmt(audio.duration);
+});
+audio.addEventListener('play', () => {
+  document.getElementById('playPauseBtn').innerHTML = '&#9646;&#9646;';
+  setTrackBtn(curTrack, true);
+});
+audio.addEventListener('pause', () => {
+  document.getElementById('playPauseBtn').innerHTML = '&#9654;';
+  setTrackBtn(curTrack, false);
+});
+audio.addEventListener('error', () => {
+  console.warn('Audio load error:', audio.src);
+});
+
+document.getElementById('progressTrack').addEventListener('click', e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  if (audio.duration) audio.currentTime = pct * audio.duration;
+});
+
+// ── Helpers ──
+function fmt(s) {
+  if (!s || isNaN(s)) return '0:00';
+  return Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+}
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function setTrackBtn(trackId, playing) {
+  const btn = document.getElementById('tbtn-' + trackId);
+  if (!btn) return;
+  btn.innerHTML = playing ? '&#9646;&#9646;' : '&#9654;';
+  btn.classList.toggle('active', playing);
+}
+function setCardPlaying(trackId, playing) {
+  const cardId = trackToPractice[trackId];
+  if (!cardId) return;
+  const card = document.getElementById('card-' + cardId);
+  if (card) card.classList.toggle('playing', playing);
+}
+
+// ── Playback ──
+function playTrack(trackId, label) {
+  if (curTrack === trackId && !audio.paused) {
+    audio.pause();
+    return;
+  }
+  if (curTrack && curTrack !== trackId) {
+    setTrackBtn(curTrack, false);
+    setCardPlaying(curTrack, false);
+  }
+  curTrack = trackId;
+  audio.src = '音源/' + voice + '-Practice-' + trackId + '.mp3';
+  audio.play().catch(e => console.warn('play error', e));
+  setCardPlaying(trackId, true);
+  document.getElementById('pTrackName').textContent = label;
+  document.getElementById('pVoiceLabel').textContent = voice === 'F' ? 'Female Voice' : 'Male Voice';
+  document.getElementById('playerBar').classList.remove('hidden');
+}
+
+function togglePlay() {
+  if (!curTrack) return;
+  audio.paused ? audio.play() : audio.pause();
+}
+
+function toggleRepeat() {
+  isRepeat = !isRepeat;
+  document.getElementById('repeatBtn').classList.toggle('active', isRepeat);
+}
+
+function setVolume(v) { audio.volume = parseFloat(v); }
+
+function setVoice(v) {
+  voice = v;
+  document.getElementById('vbtn-F').classList.toggle('active', v === 'F');
+  document.getElementById('vbtn-M').classList.toggle('active', v === 'M');
+  document.getElementById('pVoiceLabel').textContent = v === 'F' ? 'Female Voice' : 'Male Voice';
+  if (curTrack) {
+    const t = audio.currentTime;
+    const wasPlaying = !audio.paused;
+    audio.src = '音源/' + v + '-Practice-' + curTrack + '.mp3';
+    audio.currentTime = t;
+    if (wasPlaying) audio.play().catch(()=>{});
+  }
+}
+
+// ── Render ──
+let curLessonIdx = 0;
+
+function renderSidebar() {
+  document.getElementById('sidebar').innerHTML = LESSONS.map((l, i) =>
+    `<div class="sidebar-item${i===0?' active':''}" id="si-${i}" onclick="selectLesson(${i})">${l.title}</div>`
+  ).join('');
+}
+
+function selectLesson(idx) {
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('si-' + idx).classList.add('active');
+  curLessonIdx = idx;
+  renderContent(idx);
+  document.getElementById('content').scrollTop = 0;
+}
+
+function renderContent(idx) {
+  const lesson = LESSONS[idx];
+  document.getElementById('content').innerHTML =
+    `<div class="lesson-title">${lesson.title}</div>` +
+    lesson.practices.map(p => {
+      const isActive = curTrack && p.tracks.includes(curTrack) && !audio.paused;
+      const btns = p.tracks.length === 1
+        ? `<button class="play-btn${isActive?' active':''}" id="tbtn-${p.tracks[0]}"
+                   data-track="${p.tracks[0]}" data-label="${esc(p.num)}">${isActive?'&#9646;&#9646;':'&#9654;'}</button>`
+        : p.tracks.map((t, i) => {
+            const lbl = String.fromCharCode(65+i);
+            const a = curTrack===t && !audio.paused;
+            return `<div class="track-btn-wrapper">
+              <button class="play-btn${a?' active':''}" id="tbtn-${t}"
+                      data-track="${t}" data-label="${esc(p.num)} (${lbl})">${a?'&#9646;&#9646;':'&#9654;'}</button>
+              <div class="track-label">${lbl}</div>
+            </div>`;
+          }).join('');
+      return `<div class="practice-card${isActive?' playing':''}" id="card-${p.tracks[0]}">
+        <div class="practice-info">
+          <div class="practice-num">${p.num}</div>
+          <div class="practice-content">${esc(p.content).replace(/\n/g,'<br>')}</div>
+        </div>
+        <div class="practice-buttons">${btns}</div>
+      </div>`;
+    }).join('');
+}
+
+// Delegated click for play buttons
+document.getElementById('content').addEventListener('click', e => {
+  const btn = e.target.closest('.play-btn');
+  if (btn && btn.dataset.track) playTrack(btn.dataset.track, btn.dataset.label);
+});
+
+// ── Init ──
+renderSidebar();
+renderContent(0);
+</script>
+</body>
+</html>

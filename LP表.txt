@@ -1,0 +1,112 @@
+提供された画像に基づき、指定されたフォーマットで各Practiceのコンテンツを正確に記載します。
+
+Lesson01
+Practice1：[ss] (1秒)、[sssss] (4〜5秒)、[s] (短く、大きな音で)、[ss] [i:]、sea [si:]、so [sóu]、say [sséi]、see [ssí:]、sue [sú:] (長い[s])、so [sóu]、say [sé]、see [sí:]、sue [sú:]、this [ðís]、kiss [kís]、cease [sí:s] (語尾の[s])
+Practice2：[zz], zoo [zu:], zoo [zu:], zoos [zu:z], zone [zoun], zones [zounz], his [hiz]
+
+Lesson02
+Practice3：[ʃʃ] (1秒)、[ʃʃʃʃʃ] (4〜5秒)、[ʃ] (短く、大きな音で)、show [ʃʃóu]、shay [ʃféi]、she [ʃʃí:]、shoe [ʃʃú:] (長い[ʃ])、show [ʃóu]、shay [ʃéi]、she [ʃí:]、shoe [ʃú:]、push [púʃ]、dish [díʃ]、cash [kæʃ]、fish [fíʃ] (語尾の[ʃ])、Asia [éizə]、vision [víʒən]、decision [disíʒən]、measure [méʒər]
+Practice4：[s], [ʃ], [ss], [ʃʃ] (伸ばす), see [si:], she [ʃi:], she [ʃi:], see [si:] (長い [s] [ʃ]), see [si:], she [ʃi:], she [ʃi:], see [si:], seashell [si:ʃel], seashore [si:ʃɔ:]
+Practice5：She sells seashells by the seashore. (非常にゆっくり), She sells seashells by the seashore. (普通), The shells that she sells are seashells I'm sure. (非常にゆっくり), The shells that she sells are seashells I'm sure. (普通)
+Practice6：She sells seashells by the seashore., The shells that she sells are seashells I'm sure. (普通), She sells seashells by the seashore., The shells that she sells are seashells I'm sure. (早く)
+
+Lesson03
+Practice7：[p], [p], pay [pei], pen [pen], push [puʃ], cup [kʌp], pipe [paip], [b], [b], bee [bi:], beep [bi:p], pub [pʌb], Bob [bɔb]
+Practice8：[mm], [mm], may [mei], may [mei], me [mi:], same [seim], come [kʌm], member [membər], mumble [mʌmbl]
+
+Lesson04
+Practice9：[t], [t], tea [ti:], toe [tou], two [tu:], ten [ten], set [set], hot [hɔt], tent [tent], sheet [ʃi:t], seat [si:t], [d], [d], day [dei], do [du:], did [did], dead [ded], debt [det], Ted [ted]
+Practice10：[n], [n], now [nau], no [nou], knee [ni:], nine [nain], nonsense [nɑnsens]
+Practice11：net [net], neat [ni:t], need [ni:d], tent [tent], tend [tend], nineteen [nainti:n], dentist [dentəst], didn't [didnt]
+Practice12：name [neim], main [mein], mend [mend], mental [mentl], nominate [nɑməneit]
+
+Lesson05
+Practice13：[k], [k], key [ki:], kick [kik], could [kud], back [bæk], dock [dɑk], pick [pik], [g], [g], go [gou], get [get], good [gud], bag [bæg], dog [dɔg]
+Practice14：sing [siŋ], singer [siŋər], single [siŋgl], hungry [hʌŋgri]
+
+Lesson06
+Practice15：[f], [f], fee [fi:], fan [fæn], fifty [fifti], half [hæf], puff [pʌf]
+Practice16：[v], [v], vow [vau], view [vju:], vote [vout], five [faiv], save [seiv], eve [i:v]
+
+Lesson07
+Practice17：[θ], [θ], thigh [θai], thin [θin], thumb [θʌm], both [bouθ], sixth [sikθ], [ð], [ð], this [ðis], that [ðæt], though [ðou], thy [ðai]
+Practice18：sin [sin], shin [ʃin], thin [θin], fin [fin], sank [sæŋk], shank [ʃæŋk], thank [θæŋk], Fank [fæŋk]
+
+Lesson08
+Practice19：[tʃ], [tʃ], chew [tʃu:], choke [tʃouk], cheese [tʃi:z], teach [ti:tʃ], beach [bi:tʃ], [dʒ], [dʒ], Jew [dʒu:], joke [dʒouk], dodge [dɑdʒ], bridge [bridʒ]
+
+Lesson09
+Practice20：[h], [h], high [hai], how [hau], he [hi:], hit [hit], home [houm]
+
+Lesson10
+Practice21：[l], [l], low [lou], look [luk], like [laik], help [help], sell [sel], old [ould], cold [kould]
+
+Lesson11
+Practice22：[w], [w], way [wei], week [wi:k], one [wʌn], swim [swim], wood [wud], woman [wumən]
+
+Lesson12
+Practice23：[j], [j], yes [jes], yen [jen], few [fju:], year [jiər], ear [iər]
+Practice24：skate [skeit], ski [ski:], skip [skip], ask [æsk], desk [desk], mask [mæsk], sect [sekt]
+Practice25：text [tekst], next [nekst], asked [æskt], desks [desks], masks [masks], sixth [sikθ], next street [nekst stri:t]
+
+Lesson13
+Practice26：[a], [a], box [bɑks], body [bɑdi], cop [kɑp], God [gɑd], hot [hɑt]
+
+Lesson14
+Practice27：[æ], [æ], cat [kæt], bat [bæt], fat [fæt], hat [hæt], mat [mæt], camp [kæmp], stamp [stæmp]
+Practice28：bat [bæt] - bate [beit], fat [fæt] - fate [feit], hat [hæt] - hate [heit], mat [mæt] - mate [meit]
+
+Lesson15
+Practice29：[ʌ], [ʌ], cut [kʌt], cup [kʌp], bud [bʌd], hut [hʌt], mutt [mʌt], luck [lʌk]
+Practice30：cut [kʌt] - cute [kju:t], tub [tʌb] - tube [tju:b], mutt [mʌt] - mute [mju:t]
+Practice31：hot [hɑt], hat [hæt], hut [hʌt], top [tɑp], tap [tæp], tup [tʌp], cot [kɑt], cat [kæt], cut [kʌt], but [bʌt], bot [bɑt], bat [bæt]
+
+Lesson16
+Practice32：nut [nʌt], Nat [næt], not [nɑt], Mack [mæk], muck [mʌk], mock [mɑk], lock [lɑk], lack [læk], luck [lʌk], stamp [stæmp], stump [stʌmp], stomp [stɑmp]
+Practice33：[ɔ:], [ɔ:], paw [pɔ:], law [lɔ:], ball [bɔ:l], call [kɔ:l], walk [wɔ:k], bought [bɔ:t], caught [kɔ:t]
+
+Lesson17
+Practice34：[i:], beat [bi:t], seat [si:t], meet [mi:t], neat [ni:t], pick [pik], lest [lest], [i], bit [bit], sit [sit], mitt [mit], knit [nit], peck [pek], list [list], [e], bet [bet], set [set], met [met], net [net], peak [pi:k], least [li:st]
+
+Lesson18
+Practice35：[u:], fool [fu:l], pool [pu:l], Luke [lu:k], goose [gu:s], [u], full [ful], pull [pul], look [luk], goods [gudz]
+
+Lesson19
+Practice36：[ai], buy [bai], bite [bait], tie [tai], fail [feil], coin [kɔin], [ei], bay [bei], bait [beit], tail [teil], foil [fɔil], mine [main], [ɔi], boy [bɔi], boil [bɔil], toy [tɔi], file [fail], main [mein]
+
+Lesson20
+Practice37：[au], out [aut], town [taun], vow [vau], hose [houz], mold [mould], [ou], owe [ou], toe [tou], vote [vout], house [haus], mount [maunt]
+Practice38：boat [bout], bowl [boul], coat [kout], coal [koul], low [lou], lawn [lɔ:n], hall [hɔ:l], stole [stoul], bought [bɔ:t], ball [bɔ:l], caught [kɔ:t], call [kɔ:l], law [lɔ:], loan [loun], hole [houl], stall [stɔ:l]
+
+Lesson21
+Practice39：[ə:], [ə:], her [hə:], fir [fə:], bird [bə:d], early [ə:li], first [fə:st], certain [sə:tn]
+
+Lesson22
+Practice40：[ə], [ə], air [eə], here [hiə], poor [puə], tour [tuə], your [juə], pure [pjuə], fire [faiə], tire [taiə], hour [auə], actor [æktə], solar [soulə], doctor [dáktə]
+
+Lesson23
+Practice41：[a:], [a:], car [ka:], cart [ka:t], star [sta:], far [fa:], heart [ha:t]
+
+Lesson24
+Practice42：[ɔ:], [ɔ:], or [ɔ:], for [fɔ:], door [dɔ:], core [kɔ:], cord [kɔ:d], fork [fɔ:k]
+
+Lesson25
+Practice43：[ə], [ə], about [əbaut], and [ənd], ago [əgou]
+Practice44：family [fæməli], company [kʌmpəni], really [ri:əli], important [impɔ:tənt], permanent [pə:mənənt]
+Practice45：cat [kæt], cot [kɑt], cut [kʌt], curt [kə:t], cart [ka:t], cord [kɔ:d], cone [koun], call [kɔ:l], bad [bæd], bod [bɑd], bud [bʌd], bird [bə:d], bard [ba:d], bored [bɔ:d], bode [boud], bawl [bɔ:l], hat [hæt], hot [hɑt], hut [hʌt], heard [hə:d], heart [ha:t], horde [hɔ:d], hope [houp], hawk [hɔ:k]
+
+Lesson26
+Practice46：[r], [r], red [red], read [ri:d], rude [ru:d], road [roud], dream [dri:m], tree [tri:], street [stri:t]
+
+（付録）
+Practice47：rock [rɑk] - lock [lɑk], ramp [ræmp] - lamp [læmp], rung [rʌŋ] - lung [lʌŋ], read [ri:d] - lead [li:d], rip [rip] - lip [lip], red [red] - led [led], root [ru:t] - loot [lu:t], right [rait] - light [lait], lane [lein] - rain [rein], loyal [lɔiəl] - royal [rɔiəl], road [roud] - load [loud], wrong [rɔ:ŋ] - long [lɔ:ŋ]
+Practice48：Take it easy (1: [téik it í:zi], 2: [téikiti:zi], 3: [téikiti:zi]), Check it out (1: [tʃék it áut], 2: [tʃékitáut], 3: [tʃékitáut])
+Practice49：You did it again (1: [jú díd it əgén], 2: [jú díditəgén], 3: [jú díditəgén]), Talk about you (1: [tó:k əbáut ju:], 2: [tó:kəbáutjú:], 3: [tó:kəbáutju:]), [s] mess around [mésəráund], [z] as a result [əzə rizált], [p] keep it [kí:pit], [m] come on [kámən], [t] get out [gétaut], [d] find out [fáindaut], [n] turn around [tó:nəráund], [k] look at me [lúkətmí:], [ŋ] long ago [lɔ:ŋəgóu], [l][d] all around you [ɔ:ləráundjú:], [f][n] half an hour [hæfənáuə], [v] have a nice day [hævənáisdéi], [ð] with a pen [wiðəpén]
+Practice50：take care [téi-kéə], at times [ə-táimz], get to [gé-tu], next to me [néks-tu mi:], get down [gé-dáun], write down [rái-dáun], as soon as [ə(z)sú:nəz], at school [ə(t)skú:l], have fun [hæ(v)fʌn], send them [sén(d)ðem], cupboard [kʌbəd]
+Practice51：all right [ɔ:lrái(t)], wake up [wéikə(p)], get up [gé(t)ʌ(p)], get out [gé(t)áu(t)], come back [kʌm bæ(k)], look at me [lúkə(t) mi:]
+Practice52：can [kæn] (強形), can [k(ə)n] (弱形), I can't teach you [ái kæn(t) tí:tʃju:], I can teach you [ái k(ə)n tí:tʃju:]
+Practice53：Get up [gét ʌp] → [gé (t)ʌp], Get out [gét áut] → [gé (t)áut], Shut up [ʃát ʌp] → [ʃá (t)ʌp], little [litl] → [li(t)l]
+Practice54：char·ac·ter·is·ti·cal·ly [kærəktərístikəli], en·thu·si·as·ti·cal·ly [enθ(j)ù:ziæstikli], con·fi·den·ti·al·i·ty [kànfədenʃiæləti], in·di·vid·u·al·i·ty [indəvidzuæləti], ex·per·i·men·ta·tion [ikspèrəmentéiʃən], psy·cho·an·al·y·sis [sàikouənæləsis]
+Practice55：Amazing grace! How sweet the sound, That saved a wretch like me!, I once was lost, but now am found;, Was blind, but now I see., Twas grace that taught my heart to fear,, And grace my fears relieved;, How precious did that grace appear, The hour I first believed., Through many dangers, toils and snares,, I have already come;, Tis grace has brought me safe thus far,, And grace will lead me home., The Lord has promised good to me,, His Word my hope secures;, He will my Shield and Portion be,, As long as life endures.
+Practice56：(Practice 55 と同一の歌詞：Amazing grace! How sweet the sound...)
+Practice57：(Practice 55 と同一の歌詞：Amazing grace! How sweet the sound...)
